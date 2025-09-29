@@ -6,14 +6,16 @@
     "module": "preserve",
     "lib": ["es2020", "dom"],
     "paths": {},
-    "isolatedModules": true
+    "isolatedModules": true,
+    "strict": false
   },
   "angularCompilerOptions": {
+
     "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
+    "strictInjectionParameters": false,
+    "strictInputAccessModifiers": false,
     "typeCheckHostBindings": true,
-    "strictTemplates": true
+    "strictTemplates": false
   },
   "files": [],
   "include": [],

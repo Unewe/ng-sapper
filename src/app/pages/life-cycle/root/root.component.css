@@ -1,0 +1,61 @@
+.children {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.clicked {
+    animation-name: fade;
+    animation-duration: 2s;
+}
+
+.un-clicked {
+    animation-name: un-fade;
+    animation-duration: 2s;
+}
+
+.up-clicked {
+    animation-name: up-fade;
+    animation-duration: 2s;
+}
+
+@keyframes un-fade {
+    from {
+        background-color: #2E9AFF;
+    }
+    to {
+        background-color: #FFFFFF;
+    }
+}
+
+@keyframes fade {
+    from {
+        background-color: #2E9AFF;
+    }
+    to {
+        background-color: #FFFFFF;
+    }
+}
+
+@keyframes up-fade {
+    from {
+        background-color: #2E9AFF;
+    }
+    to {
+        background-color: #FFFFFF;
+    }
+}
+
+.root-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.root {
+    height: 60px;
+    width: 120px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
