@@ -1,9 +1,11 @@
 <button matButton #button>Basic</button>
 
-<div>
-    {{ str$ | async }}
-</div>
 
-<div>
-    {{ str$ | async }}
-</div>
+@let values = strings();
+
+@for (value of values; track value) {
+    <div>
+        {{ value }}
+    </div>
+}
+

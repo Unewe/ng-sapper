@@ -22,7 +22,6 @@
     <button type="submit" [disabled]="!userForm.valid">Submit</button>
 </form>
 
-
 <div>
     @for (user of usersStore.users(); track $index) {
         <div>{{user.firstName}} {{user.lastName}}</div>

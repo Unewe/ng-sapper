@@ -5,11 +5,11 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class FakeService {
-  getString(): Observable<string> {
+  getString(value: string): Observable<string> {
     return new Observable((subscriber) => {
       console.log('REQUEST');
       setTimeout(() => {
-        subscriber.next('Result');
+        subscriber.next(value.toUpperCase());
         subscriber.complete();
       }, 3000);
     });

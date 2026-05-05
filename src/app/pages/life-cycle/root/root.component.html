@@ -1,5 +1,5 @@
 <div class="root-wrapper">
-    <div #root class="root">Root: {{getLevel()}}: {{counter}}</div>
+    <div #root class="root">Root: {{getLevel()}}: {{counter()}}</div>
     @if (level() <= 3) {
         <div class="children"><app-root [level]="level() + 1"></app-root> <app-root [level]="level() + 1"></app-root></div>
     }

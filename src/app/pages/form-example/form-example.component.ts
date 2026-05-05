@@ -16,6 +16,7 @@ import { UsersStore } from '../../store/user.store';
 })
 export class FormExampleComponent {
   usersStore = inject(UsersStore);
+
   userForm = new FormGroup({
     firstName: new FormControl('', Validators.required),
     lastName: new FormControl('', Validators.required),

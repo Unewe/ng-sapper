@@ -1,0 +1,26 @@
+.game-box {
+    display: flex;
+    padding: 200px;
+    justify-content: space-between;
+}
+
+.health-box {
+    border: 1px solid black;
+    background-color: grey;
+    border-radius: 5px;
+    width: 200px;
+    height: 30px;
+    margin-bottom: 16px;
+
+    &>div {
+        background-color: orangered;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+button {
+    width: 200px;
+}

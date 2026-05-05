@@ -3,9 +3,12 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  computed,
+  effect,
   ElementRef,
   inject,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,13 +19,12 @@ import { fromEvent } from 'rxjs';
   imports: [CommonModule],
   templateUrl: './root.component.html',
   styleUrl: './root.component.css',
-  // changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RootComponent implements AfterViewInit {
-  cdr = inject(ChangeDetectorRef);
   root = viewChild<ElementRef<HTMLElement>>('root');
   level = input(0);
-  counter = 0;
+  counter = signal(0);
 
   getLevel() {
     if (this.root().nativeElement.classList.contains('clicked')) {
@@ -39,10 +41,19 @@ export class RootComponent implements AfterViewInit {
     return this.level();
   }
 
+  double = computed(() => {
+    return this.counter() * 2;
+  });
+
+  constructor() {
+    effect(() => {
+      console.log('EFFECT', this.counter());
+    });
+  }
+
   ngAfterViewInit(): void {
     fromEvent(this.root().nativeElement, 'click').subscribe(() => {
-      this.counter = this.counter + 1;
-      // this.cdr.markForCheck();
+      this.counter.update((prev) => prev + 1);
     });
   }
 }
